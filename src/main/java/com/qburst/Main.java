@@ -56,5 +56,72 @@ public class Main {
         unionAge.addAll(age2);
         System.out.println("Union: " + unionAge);
 
+        System.out.println("=====================================");
+
+        Map<Integer, String> employees = new HashMap<>();
+        employees.put(105, "Brij Kishor");
+        employees.put(102, "Ankur Verma");
+        employees.put(103, "Vikas Gupta");
+        employees.put(104, "Prankur Chaudhari");
+        employees.put(101, "Soham Sen");
+
+        System.out.println(employees);
+        System.out.println(employees.get(103));
+
+        System.out.println("=====================================");
+
+        Map<Integer, String> employees2 = new LinkedHashMap<>();
+        employees2.put(105, "Sumar Kishor");
+        employees2.put(102, "Raman Verma");
+        employees2.put(103, "Priti Gupta");
+        employees2.put(104, "Somya Chaudhari");
+        employees2.put(101, "Roshan Sen");
+
+        System.out.println(employees2);
+        System.out.println(employees2.get(102));
+
+        System.out.println("=====================================");
+
+        Map<Integer, String> employees3 = new TreeMap<>();
+        employees3.put(105, "Sumar Kishor");
+        employees3.put(102, "Raman Verma");
+        employees3.put(103, "Priti Gupta");
+        employees3.put(104, "Somya Chaudhari");
+        employees3.put(101, "Roshan Sen");
+
+        System.out.println(employees3);
+        System.out.println(employees3.get(102));
+
+        System.out.println("=====================================");
+
+        Queue<String> queue = new LinkedList<>();
+        queue.offer("Aman");
+        queue.offer("Ram Kishor");
+        queue.offer("Sandeep");
+        queue.offer("Brij Kishor");
+
+        System.out.println("All Queue members: " + queue);
+        System.out.println(queue.poll());
+
+        System.out.println("=====================================");
+
+        Deque<String> deque = new ArrayDeque<>();
+        deque.addFirst("Aman");
+        deque.addLast("Suman");
+
+        System.out.println(deque);
+
+        System.out.println("=====================================");
+
+        Deque<String> courses = new ArrayDeque<>();
+        courses.push("BCA");
+        courses.push("MCA");
+        courses.push("BTech");
+        courses.push("MTech");
+
+        System.out.println(courses.pop());
+        System.out.println("=====================================");
+
+        
     }
 }
