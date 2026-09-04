@@ -2,6 +2,7 @@ package com.qburst.employee;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class EmployeeTest {
@@ -78,13 +79,20 @@ public class EmployeeTest {
                         23, "Delhi",
                         List.of("Java", "Spring Boot")
                 ),
+
                 new Employee(
                         111, "Pooja Bewfa", 5000,
                         "Developer", "IT",
                         23, "Delhi",
                         List.of("Java", "Spring Boot")
-                )
+                ),
 
+                new Employee(
+                        112, "Brij Kishor", 120000,
+                        "Tech Lead", "IT",
+                        34, "Bangalore",
+                        List.of("Java", "Spring Boot", "AWS", "Kafka", "Docker", "Kubernetes")
+                )
         );
 
         System.out.println(employees);
@@ -102,16 +110,107 @@ public class EmployeeTest {
         System.out.println("Duplicate: Employees: " + duplicateEmp);
 
         System.out.println("Sort by Employee Name" + employees.stream().sorted(Comparator.comparing(Employee::getName)).toList());
-        System.out.println("Highest Salary: " + employees.stream().min(Comparator.comparing(Employee::getSalary)).map(Employee::getName).orElse(null));
+        System.out.println("Highest Salary: " + employees.stream().max(Comparator.comparing(Employee::getSalary)).map(Employee::getName).orElse(null));
 
         System.out.println(employees.stream().filter(employee -> employee.getDesignation() == "Developer").max(Comparator.comparing(Employee::getSalary)).orElse(null));
 
-
         String nameConcat = employees.stream()
-                .filter(employee -> employee.getId() == 1108 && employee.getDepartment() == "HR")
+                .filter(employee -> employee.getId() == 108 && employee.getDepartment() == "HR")
                 .map(employee -> employee.getName() + " ek " + employee.getDesignation() + " hai.").findFirst()
                 .orElse("Employee not found!");
         System.out.println("Find by ID: " + nameConcat);
+
+        System.out.println("#######################################################################################");
+        System.out.println("##########################     Level 1 — Basic Stream     #############################");
+        System.out.println("#######################################################################################");
+
+        // Q1 : Get all employee names.
+        List<String> employeeNames = employees.stream()
+                .map(Employee::getName)
+                .toList();
+        System.out.println("All Employee Names List: " + employeeNames);
+
+        // Q2: Find employee whose ID is 107 and print the complete employee.
+        Employee findEmployeeById = employees.stream()
+                .filter(employee -> employee.getId() == 107)
+                .findFirst()
+                .orElse(null);
+        System.out.println("Find Employee By ID(107): " + findEmployeeById);
+
+        // Q3: Get employee name whose ID is 103.
+        String employeeName = employees.stream()
+                .filter(employee -> employee.getId() == 103)
+                .map(Employee::getName)
+                .findFirst()
+                .orElse("Employee not found!");
+        System.out.println("Get Employee name whose ID(103): " + employeeName);
+
+        // Q4: Get all employees whose salary is greater than 80,000
+        List<Employee> employeeSalaryGreaterThan = employees.stream()
+                .filter(employee -> employee.getSalary() > 80000)
+                .toList();
+        System.out.println("Employees whose salary is greater than 80,000: " + employeeSalaryGreaterThan);
+
+        // Q5: Get names of employees whose salary is greater than 80,000
+        List<String> employeeSalaryGreaterThanNames = employees.stream()
+                .filter(employee -> employee.getSalary() > 80000)
+                .map(Employee::getName)
+                .toList();
+        System.out.println("Employees name whose salary is greater than 80,000: " + employeeSalaryGreaterThanNames);
+
+        // Q6: Find the first employee from the IT department
+        Employee findFirstEmpByDepartment = employees.stream()
+                .filter(employee -> "IT".equals(employee.getDepartment()))
+                .findFirst()
+                .orElse(null);
+        System.out.println("First employee from the IT department: " + findFirstEmpByDepartment);
+
+        // Q7: Get all employee names from Delhi.
+        List<String> employeesFromDelhi = employees.stream()
+                .filter(employee -> "Delhi".equals(employee.getCity()))
+                .map(Employee::getName)
+                .toList();
+        System.out.println("Get all employee names from Delhi: " + employeesFromDelhi);
+
+        // Q8: Count employees working in IT
+        long empWorkingInIT = employees.stream().filter(employee -> "IT".equals(employee.getDepartment())).count();
+        System.out.println("Count employees working in IT: " + empWorkingInIT);
+
+        // Q9: Find employee with the highest salary
+        Employee highestSalaryEmp = employees.stream()
+                .max(Comparator.comparingDouble(Employee::getSalary))
+                .orElse(null);
+        System.out.println("Find employee with the highest salary: " + highestSalaryEmp);
+
+        // Q10: Find employee with the lowest salary
+        Employee lowestSalaryEmp = employees.stream()
+                .min(Comparator.comparingDouble(Employee::getSalary))
+                .orElse(null);
+        System.out.println("Find employee with the lowest salary: " + lowestSalaryEmp);
+
+
+        System.out.println("#######################################################################################");
+        System.out.println("##########################    Level 2 — Interview-level    ############################");
+        System.out.println("#######################################################################################");
+
+        // Q11: Find the second-highest salary.
+        Double secondHighestSalary = employees.stream()
+                .map(Employee::getSalary)
+                .distinct()
+                .sorted(Comparator.reverseOrder())
+                .skip(1)
+                .findFirst().orElse(null);
+        System.out.println("Find the second-highest salary: " + secondHighestSalary);
+
+        // Q12: Get the name of the employee having the highest salary.
+//        List<Employee> secondHighestSalaryEmployees = employees.stream();
+//                .
+
+        // Q13: Get all unique designations.
+
+
+        System.out.println("#######################################################################################");
+        System.out.println("#######################################################################################");
 
 
         System.out.println("=================================");
